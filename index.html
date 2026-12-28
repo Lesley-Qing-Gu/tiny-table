@@ -216,7 +216,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="sheet" id="key" style="z-index:45" aria-label="钥匙"><div class="sin" id="keyIn"></div></section>
 <div id="toast" role="status"></div>
 
-<script>
+<script id="app">
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -733,8 +733,20 @@ addEventListener('resize',()=>A?.base&&draw());
   await refresh();
   if(!loaded){loaded=true;rebuild()}
 })();
+// 有新版本就自己刷新；正在记菜或打字时先不动
+async function update(){
+  try{
+    const r=await fetch('./',{cache:'no-cache'});if(!r.ok)return;
+    const n=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('#app')?.textContent;
+    if(!n||n===$('#app').textContent||A||D||document.querySelector('.sheet.open,#nc')||$('#q')?.value)return;
+    const k=n.length+':'+[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7);
+    if(sessionStorage.getItem('tt-v')===k)return;
+    sessionStorage.setItem('tt-v',k);location.reload();
+  }catch{}
+}
+update();
 addEventListener('online',refresh);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();update()}});
 setInterval(()=>{if(ops.length)flush()},30000);
 }
 </script>
