@@ -543,7 +543,7 @@ function renderAdd(){
   }
   el.innerHTML=`<div class="sbar"><button class="ib" data-act="back" aria-label="返回">${I.l}</button><span></span>${A.replace?'<span style="width:44px"></span>':`<label class="chip" style="position:relative">${I.cal}<span id="dtl">${dlabel(A.date)}</span><input id="dt" type="date" value="${A.date}" max="${today()}" aria-label="日期" style="position:absolute;inset:0;opacity:0;width:100%"></label>`}</div>
   ${A.base?`<div class="stage" id="stage"><canvas id="pv"></canvas><div class="ov" id="ov"></div></div>
-  <div class="seg" role="group">${[['auto','抠图'],['circle','圆盘'],['orig','原图']].map(([k,t])=>`<button data-mode="${k}" aria-pressed="${A.mode===k}">${t}</button>`).join('')}</div>
+  <div class="seg" role="group">${[['circle','圆盘'],['auto','抠图'],['orig','原图']].map(([k,t])=>`<button data-mode="${k}" aria-pressed="${A.mode===k}">${t}</button>`).join('')}</div>
   <div class="rz" ${A.mode==='circle'?'':'hidden'}><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3"/></svg><input type="range" id="rr" min="15" max="50" value="${Math.round(A.circ.r*100)}" style="--p:${((A.circ.r*100-15)/35*100).toFixed(1)}%" aria-label="盘子大小"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>`:''}
   ${A.replace?'':`<input class="nm" id="nm" list="names" autocomplete="off" enterkeyhint="done" value="${esc(A.name)}" placeholder="菜名" aria-label="菜名" style="margin-top:14px;border-bottom-color:var(--edge)">
   <div id="exh">${exHint()}</div>
@@ -592,11 +592,10 @@ async function loadFile(file){
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
   {const t=mk(160,Math.round(160*c.height/c.width));t.getContext('2d').drawImage(c,0,0,t.width,t.height);A.prev=t.toDataURL('image/jpeg',.7)}
   A.base=c;A.cut=null;A.err=null;A.tok++;A.step='edit';A.circ={x:.5,y:.5,r:.46};
-  A.mode=bg.broken||!('Worker' in window)?'circle':'auto';
+  A.mode='circle';A.run=false;
   renderAdd();
-  if(A.mode==='auto')cutout().catch(cutFail);
 }
-function cutFail(){if(!A)return;A.err=1;if(A.mode==='auto'){A.mode='circle';renderAdd()}else ovl()
+function cutFail(){if(!A)return;A.err=1;A.run=false;if(A.mode==='auto'){A.mode='circle';renderAdd()}else ovl()
 }
 function output(){
   const B=A.base;let c;
@@ -681,7 +680,7 @@ document.addEventListener('click',e=>{
   if(a.act==='close')return closeAdd();
   if(a.act==='back'){if(A.replace)return closeAdd();A.step='start';A.base=null;A.cut=null;A.tok++;renderAdd();return}
   if(a.act==='nophoto'){A.step='edit';A.base=null;renderAdd();setTimeout(()=>$('#nm')?.focus(),50);return}
-  if(a.mode&&A){A.mode=a.mode;if(a.mode==='auto'&&!A.cut&&A.err){A.err=null;A.tok++;cutout().catch(cutFail)}renderAdd();return}
+  if(a.mode&&A){A.mode=a.mode;if(a.mode==='auto'&&!A.cut&&!A.run){A.err=null;A.run=true;A.tok++;cutout().catch(cutFail)}renderAdd();return}
   if(a.acat){A.cat=A.cat===a.acat?'':a.acat;document.querySelectorAll('[data-acat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.acat===A.cat));return}
   if(a.cover){A.cover=a.cover==='1';$('#exh').innerHTML=exHint();return}
   if(a.act==='save')return saveAdd();
@@ -716,10 +715,19 @@ document.addEventListener('input',e=>{
   if(t.id==='rr'){A.circ.r=t.value/100;clampC();t.style.setProperty('--p',((t.value-15)/35*100).toFixed(1)+'%');draw()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='dn'||e.target.id==='nm'))e.target.blur();if(e.key==='Escape'){if($('#key').classList.contains('open'))closeKey();else if(D)closeDet();else if(A)closeAdd()}});
-let drag=null;
-document.addEventListener('pointerdown',e=>{if(e.target.id!=='pv'||A?.mode!=='circle')return;drag={x:e.clientX,y:e.clientY,c:{...A.circ}};e.target.setPointerCapture(e.pointerId)});
-document.addEventListener('pointermove',e=>{if(!drag||!A?.f)return;const dpr=devicePixelRatio||1,k=dpr/A.f.s;A.circ.x=drag.c.x+(e.clientX-drag.x)*k/A.base.width;A.circ.y=drag.c.y+(e.clientY-drag.y)*k/A.base.height;clampC();draw()});
-document.addEventListener('pointerup',()=>drag=null);
+// 圆盘：一根手指拖动，两根手指缩放
+const pts=new Map();let grab=null;
+const mid=()=>{const p=[...pts.values()],b=p[1]||p[0];return{x:(p[0].x+b.x)/2,y:(p[0].y+b.y)/2,d:Math.hypot(p[0].x-b.x,p[0].y-b.y)}};
+const regrab=()=>{grab=pts.size&&A?.circ?{...mid(),c:{...A.circ}}:null};
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='pv'||A?.mode!=='circle'||pts.size>1)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{e.target.setPointerCapture(e.pointerId)}catch{}regrab()});
+document.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)||!grab||!A?.f||A.mode!=='circle')return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const m=mid(),k=(devicePixelRatio||1)/A.f.s,c=A.circ;
+  if(pts.size>1&&grab.d>10){c.r=Math.min(.5,Math.max(.15,grab.c.r*m.d/grab.d));const r=$('#rr');if(r){r.value=c.r*100;r.style.setProperty('--p',((c.r*100-15)/35*100).toFixed(1)+'%')}}
+  c.x=grab.c.x+(m.x-grab.x)*k/A.base.width;c.y=grab.c.y+(m.y-grab.y)*k/A.base.height;clampC();draw();
+});
+for(const t of['pointerup','pointercancel'])document.addEventListener(t,e=>{if(pts.delete(e.pointerId))regrab()});
 addEventListener('resize',()=>A?.base&&draw());
 
 /* ---------- 启动 ---------- */

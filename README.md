@@ -6,7 +6,7 @@
 
 <p align="center"><b><a href="https://lesley-qing-gu.github.io/tiny-table/">打开影迷之家 →</a></b></p>
 
-做完饭拍一张，照片会自动抠成贴纸，写上菜名，就放进厨房了。
+做完饭拍一张，框成圆盘或者抠成贴纸，写上菜名，就放进厨房了。
 
 - **厨房**：做过的每一道菜，和做过几次
 - **日记**：哪天吃了什么，翻日历就能看到
@@ -29,4 +29,4 @@
 
 ---
 
-<sub>自动抠图用的是 <a href="https://github.com/imgly/background-removal-js">IMG.LY background-removal</a> 的模型（AGPL-3.0）和 ONNX Runtime Web（MIT），照片在自己的设备上处理。</sub>
+<sub>抠图用的是 <a href="https://github.com/imgly/background-removal-js">IMG.LY background-removal</a> 的模型（AGPL-3.0）和 ONNX Runtime Web（MIT），照片在自己的设备上处理。</sub>
