@@ -254,6 +254,17 @@
     "2026-12-29"
    ],
    "created": 1798500915274
+  },
+  {
+   "id": "my7x250anoip58",
+   "name": "白斩鸡",
+   "cat": "肉类",
+   "img": "data/img/my7x24zl5s6q59.png",
+   "fav": false,
+   "dates": [
+    "2026-12-29"
+   ],
+   "created": 1798500999898
   }
  ],
  "applied": [
@@ -263,7 +274,8 @@
   "my7ww948kdjtey",
   "my7wxc0dn96qo2",
   "my7wzh55knzojk",
-  "my7x0bpmyco3cy"
+  "my7x0bpmyco3cy",
+  "my7x250ajvtiz4"
  ],
  "cats": []
 }
