@@ -1,27 +1,32 @@
-# 小饭桌 Tiny Table
+<p align="center"><img src="icon.svg" width="120" alt="小饭桌图标：一碗笑眯眯的米饭"></p>
 
-我的做菜日记：拍一张，自动抠图，记下菜名和日期。
+<h1 align="center">小饭桌 Tiny Table</h1>
 
-**打开：** https://lesley-qing-gu.github.io/tiny-table/
+<p align="center">我的做菜日记</p>
 
-## 记录在哪
+<p align="center"><b><a href="https://lesley-qing-gu.github.io/tiny-table/">打开小饭桌 →</a></b></p>
 
-- `data/dishes.json`：菜名、分类、做过的日期
-- `data/img/`：照片
+做完饭拍一张，照片会自动抠成贴纸，写上菜名，就放进厨房了。
 
-每记一道菜就是一次 commit。仓库是公开的，记录和照片别人也能看到，但只有填了钥匙的设备能改。
+- **厨房**：做过的每一道菜，和做过几次
+- **日记**：哪天吃了什么，翻日历就能看到
+- **吃什么**：想不出来的时候，让它帮我挑一道
 
-## 第一次使用（手机）
+## 放到手机桌面
 
-1. 用 Safari / Chrome 打开上面的网址，**添加到主屏幕**，再从主屏幕打开。
-2. 点右上角的钥匙 →「去 GitHub 领钥匙」。
-3. Repository access 选 **Only select repositories → tiny-table**，权限只要 **Contents: Read and write**，然后生成。
-4. 把钥匙粘贴回小饭桌。
+- **iPhone**：用 Safari 打开 → 分享 → 添加到主屏幕
+- **安卓**：用 Chrome 打开 → 菜单 → 添加到主屏幕
 
-钥匙只存在这台设备的浏览器里，别提交进仓库。到期或丢了，就在 GitHub 上作废，再领一把。
+## 开始记录
 
-没网也能记，连上后自动同步。
+谁都可以来看，但只有我能记。换新手机时：
 
-## 第三方
+1. 从桌面打开小饭桌，点右上角的钥匙
+2. 点「去 GitHub 领钥匙」，仓库只选 `tiny-table`，然后生成
+3. 把钥匙贴回来
 
-- 抠图在本机运行，照片不会传给别的服务。模型是 ISNet（quint8，来自 IMG.LY background-removal，AGPL-3.0），运行时是 ONNX Runtime Web 1.21.0（MIT）。
+钥匙像密码一样，不要发给别人。大约一年后过期，再领一把就好。
+
+---
+
+<sub>自动抠图用的是 <a href="https://github.com/imgly/background-removal-js">IMG.LY background-removal</a> 的模型（AGPL-3.0）和 ONNX Runtime Web（MIT），照片在自己的设备上处理。</sub>
