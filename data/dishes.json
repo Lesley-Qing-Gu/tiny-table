@@ -243,6 +243,17 @@
     "2026-12-29"
    ],
    "created": 1798500875657
+  },
+  {
+   "id": "my7x0bpm73vwls",
+   "name": "辣椒炒肉拌面",
+   "cat": "主食",
+   "img": "data/img/my7x0bp156m770.png",
+   "fav": false,
+   "dates": [
+    "2026-12-29"
+   ],
+   "created": 1798500915274
   }
  ],
  "applied": [
@@ -251,7 +262,8 @@
   "my7wloqc1eac3q",
   "my7ww948kdjtey",
   "my7wxc0dn96qo2",
-  "my7wzh55knzojk"
+  "my7wzh55knzojk",
+  "my7x0bpmyco3cy"
  ],
  "cats": []
 }
