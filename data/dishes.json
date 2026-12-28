@@ -221,13 +221,25 @@
     "2026-12-29"
    ],
    "created": 1798500725288
+  },
+  {
+   "id": "my7wxc0dgxbtd0",
+   "name": "鸡胸土豆派",
+   "cat": "肉类",
+   "img": "data/img/my7wxbznmbvnk1.png",
+   "fav": false,
+   "dates": [
+    "2026-12-01"
+   ],
+   "created": 1798500775693
   }
  ],
  "applied": [
   "my7wjd2h0ip0g1",
   "my7wktofd0eflm",
   "my7wloqc1eac3q",
-  "my7ww948kdjtey"
+  "my7ww948kdjtey",
+  "my7wxc0dn96qo2"
  ],
  "cats": []
 }
