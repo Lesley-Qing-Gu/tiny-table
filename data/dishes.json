@@ -1,0 +1,183 @@
+{
+ "dishes": [
+  {
+   "id": "mxtlr4jbkamb2c",
+   "name": "牛肉面",
+   "cat": "主菜",
+   "img": "data/img/mxtlr4jbkamb2c.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-19"
+   ],
+   "created": 1797635483831
+  },
+  {
+   "id": "mxtm0ghdj405p8",
+   "name": "牛肉乌冬",
+   "cat": "主菜",
+   "img": "data/img/mxtm0ghdj405p8.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-09",
+    "2026-12-18"
+   ],
+   "created": 1797635919217
+  },
+  {
+   "id": "mxtm3j7aw5rhvg",
+   "name": "扁豆炖排骨",
+   "cat": "主菜",
+   "img": "data/img/mxtm3j7aw5rhvg.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-18"
+   ],
+   "created": 1797636062710
+  },
+  {
+   "id": "mxtm50crhe7q0p",
+   "name": "虾仁炒饭",
+   "cat": "主菜",
+   "img": "data/img/mxtm50crhe7q0p.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-17"
+   ],
+   "created": 1797636131595
+  },
+  {
+   "id": "mxtmbo5m1i647s",
+   "name": "泰式咖喱鸡",
+   "cat": "主菜",
+   "img": "data/img/mxtmbo5m1i647s.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-16"
+   ],
+   "created": 1797636442378
+  },
+  {
+   "id": "mxtmeh26ab59z9",
+   "name": "蒜蓉青菜",
+   "cat": "小菜",
+   "img": "data/img/mxtmeh26ab59z9.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-10",
+    "2026-12-15"
+   ],
+   "created": 1797636573150
+  },
+  {
+   "id": "mxtmfe4fkmb1if",
+   "name": "辣椒炒牛肉",
+   "cat": "主菜",
+   "img": "data/img/mxtmfe4fkmb1if.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-15"
+   ],
+   "created": 1797636615999
+  },
+  {
+   "id": "mxtmfznr3rwt3w",
+   "name": "巴斯克",
+   "cat": "甜点",
+   "img": "data/img/mxtmfznr3rwt3w.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-15"
+   ],
+   "created": 1797636643911
+  },
+  {
+   "id": "mxtmgws47k2cak",
+   "name": "玉米烙",
+   "cat": "甜点",
+   "img": "data/img/mxtmgws47k2cak.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-14"
+   ],
+   "created": 1797636686836
+  },
+  {
+   "id": "mxtmkqpwuvwdt3",
+   "name": "香辣烤鲈鱼",
+   "cat": "主菜",
+   "img": "data/img/mxtmkqpwuvwdt3.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-13"
+   ],
+   "created": 1797636865604
+  },
+  {
+   "id": "mxtmm1i884wxux",
+   "name": "雪菜炒鸡",
+   "cat": "主菜",
+   "img": "data/img/mxtmm1i884wxux.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-12"
+   ],
+   "created": 1797636926240
+  },
+  {
+   "id": "mxtmmongtdql5d",
+   "name": "葱油拌面",
+   "cat": "主菜",
+   "img": "data/img/mxtmmongtdql5d.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-12"
+   ],
+   "created": 1797636956236
+  },
+  {
+   "id": "mxtmnzwh3udtjc",
+   "name": "青椒酿肉",
+   "cat": "主菜",
+   "img": "data/img/mxtmnzwh3udtjc.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-11"
+   ],
+   "created": 1797637017473
+  },
+  {
+   "id": "mxtmpkh7fowg9c",
+   "name": "辣椒炒鸡",
+   "cat": "主菜",
+   "img": "data/img/mxtmpkh7fowg9c.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-11"
+   ],
+   "created": 1797637090795
+  },
+  {
+   "id": "mxtmrmkemcbu4x",
+   "name": "红烧肉",
+   "cat": "主菜",
+   "img": "data/img/mxtmrmkemcbu4x.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-08"
+   ],
+   "created": 1797637186814
+  },
+  {
+   "id": "mxtmtabbkmt5en",
+   "name": "羊肉手抓饭",
+   "cat": "主菜",
+   "img": "data/img/mxtmtabbkmt5en.webp",
+   "fav": false,
+   "dates": [
+    "2026-12-07"
+   ],
+   "created": 1797637264247
+  }
+ ],
+ "applied": []
+}
