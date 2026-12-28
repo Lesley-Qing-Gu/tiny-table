@@ -177,7 +177,21 @@
     "2026-12-07"
    ],
    "created": 1797637264247
+  },
+  {
+   "id": "my7wjd2hic3y0s",
+   "name": "辣酱豆腐汤",
+   "cat": "汤",
+   "img": "data/img/my7wjd1ncbwqhk.png",
+   "fav": false,
+   "dates": [
+    "2026-12-28"
+   ],
+   "created": 1798500123881
   }
  ],
- "applied": []
+ "applied": [
+  "my7wjd2h0ip0g1"
+ ],
+ "cats": []
 }
