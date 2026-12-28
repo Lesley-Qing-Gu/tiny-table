@@ -182,7 +182,7 @@
    "id": "my7wjd2hic3y0s",
    "name": "辣酱豆腐汤",
    "cat": "汤",
-   "img": "data/img/my7wjd1ncbwqhk.png",
+   "img": "data/img/my7wjd1ncbwqhk.webp",
    "fav": false,
    "dates": [
     "2026-12-28"
@@ -193,7 +193,7 @@
    "id": "my7wktofvuiusj",
    "name": "韩式烤牛肉",
    "cat": "肉类",
-   "img": "data/img/my7wkto0veih90.png",
+   "img": "data/img/my7wkto0veih90.webp",
    "fav": false,
    "dates": [
     "2026-12-27"
@@ -204,7 +204,7 @@
    "id": "my7wloqc8qtfo7",
    "name": "生煎烧麦",
    "cat": "早餐",
-   "img": "data/img/my7wlopzsmddxh.png",
+   "img": "data/img/my7wlopzsmddxh.webp",
    "fav": false,
    "dates": [
     "2026-12-26"
@@ -215,7 +215,7 @@
    "id": "my7ww948bxem10",
    "name": "饺子",
    "cat": "主食",
-   "img": "data/img/my7ww93clnfk7h.png",
+   "img": "data/img/my7ww93clnfk7h.webp",
    "fav": false,
    "dates": [
     "2026-12-29"
@@ -226,7 +226,7 @@
    "id": "my7wxc0dgxbtd0",
    "name": "鸡胸土豆派",
    "cat": "肉类",
-   "img": "data/img/my7wxbznmbvnk1.png",
+   "img": "data/img/my7wxbznmbvnk1.webp",
    "fav": false,
    "dates": [
     "2026-12-01"
@@ -237,7 +237,7 @@
    "id": "my7wzh55uikt1v",
    "name": "回锅肉",
    "cat": "肉类",
-   "img": "data/img/my7wzh4dd8zxa7.png",
+   "img": "data/img/my7wzh4dd8zxa7.webp",
    "fav": false,
    "dates": [
     "2026-12-29"
@@ -248,7 +248,7 @@
    "id": "my7x0bpm73vwls",
    "name": "辣椒炒肉拌面",
    "cat": "主食",
-   "img": "data/img/my7x0bp156m770.png",
+   "img": "data/img/my7x0bp156m770.webp",
    "fav": false,
    "dates": [
     "2026-12-29"
@@ -259,7 +259,7 @@
    "id": "my7x250anoip58",
    "name": "白斩鸡",
    "cat": "肉类",
-   "img": "data/img/my7x24zl5s6q59.png",
+   "img": "data/img/my7x24zl5s6q59.webp",
    "fav": false,
    "dates": [
     "2026-12-29"
@@ -270,7 +270,7 @@
    "id": "my7x2xuye16nix",
    "name": "炒乌冬",
    "cat": "主食",
-   "img": "data/img/my7x2xu5u5jkvl.png",
+   "img": "data/img/my7x2xu5u5jkvl.webp",
    "fav": false,
    "dates": [
     "2026-12-29"
@@ -281,7 +281,7 @@
    "id": "my7x4bqtgo1he2",
    "name": "油浸虾仁",
    "cat": "肉类",
-   "img": "data/img/my7x4bpm2sud04.png",
+   "img": "data/img/my7x4bpm2sud04.webp",
    "fav": false,
    "dates": [
     "2026-12-29"

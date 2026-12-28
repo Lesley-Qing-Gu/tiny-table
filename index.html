@@ -53,6 +53,7 @@ header h1{margin:0;font:900 30px/1.2 "Noto Serif SC","Songti SC",serif;color:var
 @media(min-width:540px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .dish{border:0;background:none;padding:0;text-align:center;display:block;width:100%}
 .pl{aspect-ratio:1;display:grid;place-items:center;position:relative;isolation:isolate}
+.rd{border-radius:50%}
 .pl img{width:100%;height:100%;object-fit:contain;filter:var(--stk)}
 .dish b{display:block;font-weight:700;font-size:14px;line-height:1.3;margin-top:8px;overflow-wrap:anywhere}
 .dish small{display:block;color:var(--muted);font-size:13px}
@@ -116,7 +117,8 @@ header h1{margin:0;font:900 30px/1.2 "Noto Serif SC","Songti SC",serif;color:var
 .pick .ph{width:100%;font-size:44px}
 .pick h2{margin:14px 0 6px;font:900 26px/1.1 "Archivo Black","Noto Sans SC",sans-serif}
 .pick p{margin:0 0 16px;color:var(--muted);font-size:14px}
-.pick .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn.rnd{width:48px;height:48px;padding:0;background:var(--note);color:var(--ink)}.btn.rnd:active svg{transform:rotate(180deg)}.btn.rnd svg{transition:transform .3s}.pick .acts .btn{min-height:48px}
+.pick .acts{align-items:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .spin{animation:spin .55s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes spin{from{transform:rotate(-200deg) scale(.6);opacity:.2}to{transform:none;opacity:1}}
 .sec{padding:20px 18px 6px;font-size:15px;font-weight:900;margin:0}
@@ -262,11 +264,18 @@ let dishes=[],cats=[],loaded=false,remote=[],remoteCats=[],ops=[],token=ls.get(T
 const S={tab:'kitchen',cat:'all',q:'',month:today().slice(0,7),day:today(),ecat:'all',pick:null};
 const blobs=new Map();
 const src=d=>!d.img?'':blobs.get(d.img)||d.img;
-document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG'||t.dataset.raw)return;const p=t.getAttribute('src')||'';if(p.startsWith('data/')){t.dataset.raw=1;t.src=RAW+p}},true);
+// 一处取不到就换下一处：本机预览 → 网站 → 仓库原文件 → 过几秒再试
+document.addEventListener('error',e=>{
+  const t=e.target,p=t.dataset?.p;if(t.tagName!=='IMG'||!p)return;
+  if((t.getAttribute('src')||'').startsWith('blob:')){blobs.delete(p);t.dataset.n=0;t.src=p;return}
+  const n=t.dataset.n=+(t.dataset.n||0)+1;if(n>6)return;
+  setTimeout(()=>{t.src=n%2?RAW+p:p+'?r='+n},n<3?0:n*1500);
+},true);
+const imgTag=(d,a='',alt='')=>`<img src="${esc(src(d))}" data-p="${esc(d.img)}"${d.img.endsWith('-r.jpg')?' class="rd"':''} alt="${esc(alt)}"${a}>`;
 const last=d=>(d.dates||[]).reduce((a,b)=>b>a?b:a,'');
 const cnt=d=>(d.dates||[]).length;
 const byName=n=>dishes.find(d=>d.name.trim().toLowerCase()===n.trim().toLowerCase());
-const plate=(d,lazy=true)=>d.img?`<img src="${esc(src(d))}" alt="${esc(d.name)}"${lazy?' loading="lazy"':''}>`:`<span class="ph">${esc([...d.name][0]||'?')}</span>`;
+const plate=(d,lazy=true)=>d.img?imgTag(d,lazy?' loading="lazy"':'',d.name):`<span class="ph">${esc([...d.name][0]||'?')}</span>`;
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const fail=e=>toast('没存上：'+(e?.message||e));
 
@@ -275,6 +284,7 @@ const idb=new Promise((res,rej)=>{const r=indexedDB.open('tiny-table',1);r.onupg
 idb.catch(()=>{});
 async function tx(store,mode,fn){const d=await idb;return new Promise((res,rej)=>{const t=d.transaction(store,mode),r=fn(t.objectStore(store));t.oncomplete=()=>res(r?.result);t.onerror=t.onabort=()=>rej(t.error)})}
 
+const pack=async b=>({t:b.type,b:await b.arrayBuffer()}),unpack=v=>!v?null:v instanceof Blob?v:new Blob([v.b],{type:v.t});
 function apply(list,o){
   const i=list.findIndex(d=>d.id===o.id);
   if(o.t==='put'){const d={...o.d};return i<0?[...list,d]:list.map(x=>x.id===o.id?d:x)}
@@ -303,10 +313,10 @@ function patch(id,p){
   return push(o);
 }
 const del=id=>push({t:'del',id});
-async function upload(blob){
+async function upload(blob,round){
   if(!token){openKey();throw new Error('先填钥匙')}
-  const path=`data/img/${nid()}.${{'image/jpeg':'jpg','image/webp':'webp'}[blob.type]||'png'}`;
-  await tx('img','readwrite',s=>s.put(blob,path));blobs.set(path,URL.createObjectURL(blob));
+  const path=`data/img/${nid()}${round?'-r':''}.${{'image/jpeg':'jpg','image/webp':'webp'}[blob.type]||'png'}`;
+  const v=await pack(blob);await tx('img','readwrite',s=>s.put(v,path));blobs.set(path,URL.createObjectURL(blob));
   await push({t:'img',path});return path;
 }
 const assets={delete:path=>{tx('kv','readwrite',s=>s.delete('orig:'+path)).catch(()=>{});return push({t:'rm',path})}};
@@ -332,7 +342,7 @@ async function flush(){
     while(ops.length){
       const batch=[...ops];
       for(const o of batch)if(o.t==='img'){
-        const blob=await tx('img','readonly',s=>s.get(o.path));if(!blob)continue;
+        const blob=unpack(await tx('img','readonly',s=>s.get(o.path)));if(!blob)continue;
         try{await gh('/contents/'+o.path,{method:'PUT',body:{message:'加照片',branch:'main',content:await b64(blob)}})}
         catch(e){if(e.s!==422)throw e} // 422：上次其实已经传到了
       }
@@ -442,13 +452,13 @@ function renderDiary(){
   for(let i=0;i<lead;i++)cells+='<span class="day out"></span>';
   for(let i=1;i<=n;i++){
     const k=S.month+'-'+pad(i),ds=[...new Set(M[k]||[])],c=(M[k]||[]).length;
-    const st=ds.slice(0,3).map(d=>d.img?`<img src="${esc(src(d))}" alt="" loading="lazy">`:`<span>${esc([...d.name][0])}</span>`).join('');
+    const st=ds.slice(0,3).map(d=>d.img?imgTag(d,' loading="lazy"'):`<span>${esc([...d.name][0])}</span>`).join('');
     cells+=`<button class="day${k===today()?' td':''}${k===S.day?' sel':''}${c?' has':''}" data-day="${k}" aria-label="${nice(k)}，${c} 道菜"><i>${i}</i>${c?`<span class="stk n${Math.min(ds.length,3)}">${st}</span>${c>1?`<b class="nb">${c}</b>`:''}`:''}</button>`;
   }
   const D=pd(S.day);
   const ds=[...new Set(M[S.day]||[])],cn=(M[S.day]||[]).length;
   const POS=[['left:-7%;top:-11%','-8deg'],['right:-6%;bottom:-13%','6deg'],['right:-6%;top:-11%','10deg'],['left:-7%;bottom:-14%','-5deg']];
-  const stk=ds.slice(0,4).map((d,i)=>`<button class="s" data-id="${esc(d.id)}" style="${POS[i][0]};rotate:${POS[i][1]}" aria-label="${esc(d.name)}">${d.img?`<img src="${esc(src(d))}" alt="">`:`<span class="ph">${esc([...d.name][0])}</span>`}</button>`).join('');
+  const stk=ds.slice(0,4).map((d,i)=>`<button class="s" data-id="${esc(d.id)}" style="${POS[i][0]};rotate:${POS[i][1]}" aria-label="${esc(d.name)}">${d.img?imgTag(d):`<span class="ph">${esc([...d.name][0])}</span>`}</button>`).join('');
   el.innerHTML=`<div class="card">${stk}
     <span class="big-n y">${D.getFullYear()}</span><span class="big-n m">${D.getMonth()+1}月</span>
     <small>${WDL[D.getDay()]}</small>
@@ -479,7 +489,7 @@ function renderEat(anim){
   const old=[...dishes].sort((a,b)=>last(a).localeCompare(last(b))).slice(0,10);
   const top=[...dishes].filter(x=>cnt(x)>1).sort((a,b)=>cnt(b)-cnt(a)).slice(0,10);
   el.innerHTML=`<div class="chips scroll">${[['all','全部'],['fav',I.h(true)],...cs.map(c=>[c,c])].map(([k,t])=>`<button class="chip" data-ecat="${esc(k)}" aria-pressed="${S.ecat===k}">${k==='fav'?t:esc(t)}</button>`).join('')}</div>
-  ${d?`<div class="pick"><div class="pl${anim?' spin':''}">${plate(d,false)}</div><h2>${esc(d.name)}</h2><p style="display:flex;gap:8px;justify-content:center"><span class="pill">${I.clock}${ago(last(d))}</span><span class="pill">×${cnt(d)}</span></p><div class="acts"><button class="btn ghost" data-act="roll" aria-label="换一个" style="width:56px;padding:0">${I.shuf}</button><button class="btn" data-act="cookpick">${I.ok}就吃这个</button></div></div>`:'<div class="empty"><span class="ph" style="width:90px">?</span></div>'}
+  ${d?`<div class="pick"><div class="pl${anim?' spin':''}">${plate(d,false)}</div><h2>${esc(d.name)}</h2><p style="display:flex;gap:8px;justify-content:center"><span class="pill">${I.clock}${ago(last(d))}</span><span class="pill">×${cnt(d)}</span></p><div class="acts"><button class="btn rnd" data-act="roll" aria-label="换一个">${I.shuf}</button><button class="btn" data-act="cookpick">${I.ok}就吃这个</button></div></div>`:'<div class="empty"><span class="ph" style="width:90px">?</span></div>'}
   <h3 class="sec" style="display:flex;align-items:center;gap:6px">${sz(I.clock,18)}好久没做</h3><div class="strip scroll">${old.map(card).join('')}</div>
   ${top.length?`<h3 class="sec" style="display:flex;align-items:center;gap:6px">${sz(I.rep,18)}最常做</h3><div class="strip scroll">${top.map(card).join('')}</div>`:''}`;
 }
@@ -598,23 +608,24 @@ async function editPhoto(id){
   A.step='load';renderAdd();const me=A;
   try{
     const o=await tx('kv','readonly',s=>s.get(OK(d.img))).catch(()=>null);
-    let b=o?.blob;
-    if(!b){let r=await fetch(src(d)).catch(()=>null);if(!r?.ok)r=await fetch(RAW+d.img);if(!r.ok)throw 0;b=await r.blob()}
+    let b=unpack(o?.blob);
+    if(!b){let r=await fetch(src(d)).catch(()=>null);if(!r?.ok)r=await fetch(d.img).catch(()=>null);if(!r?.ok)r=await fetch(RAW+d.img);if(!r.ok)throw 0;b=await r.blob()}
     if(A!==me)return;
-    await loadFile(b,o?{circ:o.circ}:{saved:true});
+    await loadFile(b,o?{circ:o.circ}:{saved:true,round:d.img.endsWith('-r.jpg')});
     if(A===me&&A.step!=='edit')throw 0;
   }catch{if(A===me){A.step='pick';renderAdd()}}
 }
 async function keepOrig(path){
   if(!A?.base||A.saved)return;
   const circ={...A.circ},blob=await new Promise(r=>A.base.toBlob(r,'image/jpeg',.86));
-  if(blob)await tx('kv','readwrite',s=>s.put({blob,circ},OK(path)));
+  if(blob){const v=await pack(blob);await tx('kv','readwrite',s=>s.put({blob:v,circ},OK(path)))}
 }
 async function loadFile(file,opt={}){
   const url=URL.createObjectURL(file),im=new Image();im.src=url;
   try{await im.decode()}catch{toast('这张图打不开');return}
   const s=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*s),Math.round(im.naturalHeight*s));
-  c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  const cx=c.getContext('2d');if(opt.round){cx.beginPath();cx.arc(c.width/2,c.height/2,c.width/2,0,7);cx.clip()}
+  cx.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
   {const t=mk(160,Math.round(160*c.height/c.width));t.getContext('2d').drawImage(c,0,0,t.width,t.height);A.prev=t.toDataURL('image/jpeg',.7)}
   A.base=c;A.cut=null;A.err=null;A.tok++;A.step='edit';A.saved=!!opt.saved;A.circ=opt.circ||{x:.5,y:.5,r:opt.saved?.5:.46};
   A.mode=opt.saved?'orig':'circle';A.run=false;
@@ -625,11 +636,11 @@ function cutFail(){if(!A)return;A.err=1;A.run=false;if(A.mode==='auto'){A.mode='
 function output(){
   const B=A.base;let c;
   if(A.mode==='auto'&&A.cut)c=A.cut;
-  else if(A.mode==='circle'){const k=A.circ,r=k.r*Math.min(B.width,B.height),s=Math.min(800,Math.round(2*r));c=mk(s,s);const x=c.getContext('2d');x.beginPath();x.arc(s/2,s/2,s/2,0,7);x.clip();x.drawImage(B,k.x*B.width-r,k.y*B.height-r,2*r,2*r,0,0,s,s)}
+  else if(A.mode==='circle'){const k=A.circ,r=k.r*Math.min(B.width,B.height),s=Math.min(800,Math.round(2*r));c=mk(s,s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,s,s);x.beginPath();x.arc(s/2,s/2,s/2,0,7);x.clip();x.drawImage(B,k.x*B.width-r,k.y*B.height-r,2*r,2*r,0,0,s,s)}
   else c=B;
   const sc=Math.min(1,800/Math.max(c.width,c.height));
   if(sc<1){const d=mk(Math.round(c.width*sc),Math.round(c.height*sc));const x=d.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,d.width,d.height);c=d}
-  const jpg=A.mode==='orig'&&!A.saved;
+  const jpg=A.mode==='circle'||A.mode==='orig'&&!A.saved;
   return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('图片导出失败')),jpg?'image/jpeg':'image/webp',.86));
 }
 async function saveAdd(){
@@ -637,7 +648,7 @@ async function saveAdd(){
   if(A.replace&&A.saved&&A.mode==='orig')return closeAdd(); // 没改动
   A.saving=true;checkSave();
   try{
-    const img=A.base?await upload(await output()):null;
+    const img=A.base?await upload(await output(),A.mode==='circle'):null;
     if(img)await keepOrig(img).catch(()=>{});
     if(A.replace){const d=dishes.find(x=>x.id===A.replace);await patch(A.replace,{img});oldAsset(d?.img);toast('✓');closeAdd();return}
     const name=A.name.trim(),ex=byName(name);
@@ -762,7 +773,7 @@ addEventListener('resize',()=>A?.base&&draw());
 (async()=>{
   try{
     ops=(await tx('ops','readonly',s=>s.getAll()))||[];ops.sort((a,b)=>a.k<b.k?-1:1);
-    for(const o of ops)if(o.t==='img'){const f=await tx('img','readonly',s=>s.get(o.path));if(f)blobs.set(o.path,URL.createObjectURL(f))}
+    for(const o of ops)if(o.t==='img'){const f=unpack(await tx('img','readonly',s=>s.get(o.path)));if(f)blobs.set(o.path,URL.createObjectURL(f))}
     const c=await tx('kv','readonly',s=>s.get('dishes'));if(c){remote=c;remoteCats=(await tx('kv','readonly',s=>s.get('cats')))||[];loaded=true}
   }catch{}
   rebuild();
