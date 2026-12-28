@@ -199,11 +199,23 @@
     "2026-12-27"
    ],
    "created": 1798500192063
+  },
+  {
+   "id": "my7wloqc8qtfo7",
+   "name": "生煎烧麦",
+   "cat": "早餐",
+   "img": "data/img/my7wlopzsmddxh.png",
+   "fav": false,
+   "dates": [
+    "2026-12-26"
+   ],
+   "created": 1798500232308
   }
  ],
  "applied": [
   "my7wjd2h0ip0g1",
-  "my7wktofd0eflm"
+  "my7wktofd0eflm",
+  "my7wloqc1eac3q"
  ],
  "cats": []
 }
