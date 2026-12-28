@@ -1,10 +1,10 @@
-<p align="center"><img src="icon.svg" width="120" alt="小饭桌图标：一碗笑眯眯的米饭"></p>
+<p align="center"><img src="icon.svg" width="120" alt="影迷之家图标：一碗笑眯眯的米饭"></p>
 
-<h1 align="center">小饭桌 Tiny Table</h1>
+<h1 align="center">影迷之家</h1>
 
 <p align="center">我的做菜日记</p>
 
-<p align="center"><b><a href="https://lesley-qing-gu.github.io/tiny-table/">打开小饭桌 →</a></b></p>
+<p align="center"><b><a href="https://lesley-qing-gu.github.io/tiny-table/">打开影迷之家 →</a></b></p>
 
 做完饭拍一张，照片会自动抠成贴纸，写上菜名，就放进厨房了。
 
@@ -21,7 +21,7 @@
 
 谁都可以来看，但只有我能记。换新手机时：
 
-1. 从桌面打开小饭桌，点右上角的钥匙
+1. 从桌面打开影迷之家，点右上角的钥匙
 2. 点「去 GitHub 领钥匙」，仓库只选 `tiny-table`，然后生成
 3. 把钥匙贴回来
 
