@@ -188,10 +188,22 @@
     "2026-12-28"
    ],
    "created": 1798500123881
+  },
+  {
+   "id": "my7wktofvuiusj",
+   "name": "韩式烤牛肉",
+   "cat": "肉类",
+   "img": "data/img/my7wkto0veih90.png",
+   "fav": false,
+   "dates": [
+    "2026-12-27"
+   ],
+   "created": 1798500192063
   }
  ],
  "applied": [
-  "my7wjd2h0ip0g1"
+  "my7wjd2h0ip0g1",
+  "my7wktofd0eflm"
  ],
  "cats": []
 }
