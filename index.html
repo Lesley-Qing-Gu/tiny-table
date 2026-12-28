@@ -220,7 +220,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=['主菜','小菜','汤','主食','早餐','饮品','甜点'];
+const CATS=['主食','肉类','蔬菜','甜点'];
 const WD=['周日','周一','周二','周三','周四','周五','周六'],WDL=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());

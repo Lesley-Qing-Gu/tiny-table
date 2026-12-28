@@ -3,7 +3,7 @@
   {
    "id": "mxtlr4jbkamb2c",
    "name": "牛肉面",
-   "cat": "主菜",
+   "cat": "主食",
    "img": "data/img/mxtlr4jbkamb2c.webp",
    "fav": false,
    "dates": [
@@ -14,7 +14,7 @@
   {
    "id": "mxtm0ghdj405p8",
    "name": "牛肉乌冬",
-   "cat": "主菜",
+   "cat": "主食",
    "img": "data/img/mxtm0ghdj405p8.webp",
    "fav": false,
    "dates": [
@@ -26,7 +26,7 @@
   {
    "id": "mxtm3j7aw5rhvg",
    "name": "扁豆炖排骨",
-   "cat": "主菜",
+   "cat": "肉类",
    "img": "data/img/mxtm3j7aw5rhvg.webp",
    "fav": false,
    "dates": [
@@ -37,7 +37,7 @@
   {
    "id": "mxtm50crhe7q0p",
    "name": "虾仁炒饭",
-   "cat": "主菜",
+   "cat": "主食",
    "img": "data/img/mxtm50crhe7q0p.webp",
    "fav": false,
    "dates": [
@@ -48,7 +48,7 @@
   {
    "id": "mxtmbo5m1i647s",
    "name": "泰式咖喱鸡",
-   "cat": "主菜",
+   "cat": "肉类",
    "img": "data/img/mxtmbo5m1i647s.webp",
    "fav": false,
    "dates": [
@@ -59,7 +59,7 @@
   {
    "id": "mxtmeh26ab59z9",
    "name": "蒜蓉青菜",
-   "cat": "小菜",
+   "cat": "蔬菜",
    "img": "data/img/mxtmeh26ab59z9.webp",
    "fav": false,
    "dates": [
@@ -71,7 +71,7 @@
   {
    "id": "mxtmfe4fkmb1if",
    "name": "辣椒炒牛肉",
-   "cat": "主菜",
+   "cat": "肉类",
    "img": "data/img/mxtmfe4fkmb1if.webp",
    "fav": false,
    "dates": [
@@ -104,7 +104,7 @@
   {
    "id": "mxtmkqpwuvwdt3",
    "name": "香辣烤鲈鱼",
-   "cat": "主菜",
+   "cat": "肉类",
    "img": "data/img/mxtmkqpwuvwdt3.webp",
    "fav": false,
    "dates": [
@@ -115,7 +115,7 @@
   {
    "id": "mxtmm1i884wxux",
    "name": "雪菜炒鸡",
-   "cat": "主菜",
+   "cat": "肉类",
    "img": "data/img/mxtmm1i884wxux.webp",
    "fav": false,
    "dates": [
@@ -126,7 +126,7 @@
   {
    "id": "mxtmmongtdql5d",
    "name": "葱油拌面",
-   "cat": "主菜",
+   "cat": "主食",
    "img": "data/img/mxtmmongtdql5d.webp",
    "fav": false,
    "dates": [
@@ -137,7 +137,7 @@
   {
    "id": "mxtmnzwh3udtjc",
    "name": "青椒酿肉",
-   "cat": "主菜",
+   "cat": "肉类",
    "img": "data/img/mxtmnzwh3udtjc.webp",
    "fav": false,
    "dates": [
@@ -148,7 +148,7 @@
   {
    "id": "mxtmpkh7fowg9c",
    "name": "辣椒炒鸡",
-   "cat": "主菜",
+   "cat": "肉类",
    "img": "data/img/mxtmpkh7fowg9c.webp",
    "fav": false,
    "dates": [
@@ -159,7 +159,7 @@
   {
    "id": "mxtmrmkemcbu4x",
    "name": "红烧肉",
-   "cat": "主菜",
+   "cat": "肉类",
    "img": "data/img/mxtmrmkemcbu4x.webp",
    "fav": false,
    "dates": [
@@ -170,7 +170,7 @@
   {
    "id": "mxtmtabbkmt5en",
    "name": "羊肉手抓饭",
-   "cat": "主菜",
+   "cat": "主食",
    "img": "data/img/mxtmtabbkmt5en.webp",
    "fav": false,
    "dates": [
