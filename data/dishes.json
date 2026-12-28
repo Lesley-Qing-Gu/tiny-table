@@ -276,6 +276,17 @@
     "2026-12-29"
    ],
    "created": 1798501037290
+  },
+  {
+   "id": "my7x4bqtgo1he2",
+   "name": "油浸虾仁",
+   "cat": "肉类",
+   "img": "data/img/my7x4bpm2sud04.png",
+   "fav": false,
+   "dates": [
+    "2026-12-29"
+   ],
+   "created": 1798501101941
   }
  ],
  "applied": [
@@ -287,7 +298,8 @@
   "my7wzh55knzojk",
   "my7x0bpmyco3cy",
   "my7x250ajvtiz4",
-  "my7x2xuyn8bzbh"
+  "my7x2xuyn8bzbh",
+  "my7x4bqtmu8zuy"
  ],
  "cats": []
 }
