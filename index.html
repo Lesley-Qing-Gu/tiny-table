@@ -9,14 +9,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小饭桌">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=DM+Serif+Display:ital@0;1&family=Archivo+Black&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@900&display=swap" rel="stylesheet">
 <style>
-/* Sticker diary: grid paper, cobalt ink, white-outlined cutouts */
-:root{color-scheme:light;--bg:#ede8df;--line:#e1d9cc;--ink:#1f35c7;--muted:#8f8cab;--card:#fff;--edge:#e0d8cb;--on:#1f35c7;--note:#e2e6fb;--blue:#dfe4fb;--red:#e5484d;--yel:#1f35c7;--sh:rgba(60,40,10,.16);--stk:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 6px rgba(60,40,10,.22))}
+/* Sticker diary: grid paper, warm orange ink, white-outlined cutouts */
+:root{color-scheme:light;--bg:#ede8df;--line:#e1d9cc;--ink:#b04e2a;--fill:#d97757;--muted:#85786c;--card:#fff;--edge:#e0d8cb;--on:#d97757;--note:#fae5da;--blue:#fae5da;--red:#d6335c;--yel:#d97757;--sh:rgba(60,40,10,.16);--stk:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 6px rgba(60,40,10,.22))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font:16px/1.55 "DM Sans","Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip;min-height:100vh}
 .big-n{font-family:"Archivo Black","Noto Sans SC","PingFang SC",sans-serif;font-weight:900;font-synthesis:none}
@@ -64,7 +64,7 @@ header h1{margin:0;font:900 30px/1.2 "Noto Serif SC","Songti SC",serif;color:var
 .addph .ph{width:100%;border-style:dashed;color:var(--ink);background:none;box-shadow:none;border:2px dashed var(--ink)}
 .cnt-b{display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:13px;font-weight:700}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:var(--note);font-size:14px;font-weight:700}
-.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:#fff7ea;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--fill);color:#fff7ea;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.ghost{background:var(--card);color:var(--ink);border:0;box-shadow:0 1px 0 var(--edge)}
 .btn:disabled{opacity:.45}
 </style>
@@ -98,7 +98,7 @@ header h1{margin:0;font:900 30px/1.2 "Noto Serif SC","Songti SC",serif;color:var
 .n2>:nth-child(1){transform:translate(-6px,-4px) rotate(-6deg) scale(.82)}.n2>:nth-child(2){transform:translate(7px,5px) rotate(8deg) scale(.82)}
 .n3>:nth-child(1){transform:translate(-9px,-6px) rotate(-8deg) scale(.72)}.n3>:nth-child(2){transform:translate(9px,-5px) rotate(7deg) scale(.72)}.n3>:nth-child(3){transform:translate(0,8px) rotate(-2deg) scale(.74)}
 .stk span{border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;font-weight:700}
-.nb{position:absolute;top:1px;right:1px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--ink);color:#fff;font:700 13px/19px "DM Sans",sans-serif;border:1.5px solid #fff;font-style:normal}
+.nb{position:absolute;top:1px;right:1px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--fill);color:#fff;font:700 13px/19px "DM Sans",sans-serif;border:1.5px solid #fff;font-style:normal}
 .dp{padding:14px 14px 0}
 .dp h2{font-size:17px;margin:0 0 10px;font-weight:900}
 .row{display:flex;align-items:center;gap:14px;width:100%;border:0;background:var(--card);box-shadow:0 1px 0 var(--edge);border-radius:18px;padding:8px 14px 8px 8px;margin-bottom:10px;text-align:start}
@@ -128,9 +128,9 @@ header h1{margin:0;font:900 30px/1.2 "Noto Serif SC","Songti SC",serif;color:var
 <style>
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,#f6f3ee 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--edge);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
 nav.tabs div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr 84px}
-.tab{border:0;background:none;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:#a6abe0}
-.tab[aria-current=page]{color:var(--yel);font-weight:700}
-.fab{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff7ea;display:grid;place-items:center;justify-self:end;margin-top:-18px;box-shadow:0 8px 18px rgba(31,53,199,.35)}
+.tab{border:0;background:none;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:#a3968a}
+.tab[aria-current=page]{color:var(--ink);font-weight:700}
+.fab{width:52px;height:52px;border-radius:50%;border:0;background:var(--fill);color:#fff7ea;display:grid;place-items:center;justify-self:end;margin-top:-18px;box-shadow:0 8px 18px rgba(217,119,87,.35)}
 </style>
 <nav class="tabs"><div>
 <button class="tab" data-tab="kitchen" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>厨房</button>
@@ -176,7 +176,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .save{width:100%;margin-top:22px;min-height:50px;font-size:16px}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .big label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;font-size:14px;border-radius:24px;background:var(--card);border:0;box-shadow:0 1px 0 var(--edge);font-weight:700;cursor:pointer}
-.big label:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.big label:first-child{background:var(--fill);color:#fff;border-color:var(--ink)}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;font-size:14px;border-radius:24px;background:none;border:2px dashed var(--ink);font-weight:700;color:var(--ink)}
 .big input{position:absolute;opacity:0;width:1px;height:1px}
 .lnk{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--muted);font-size:15px;min-height:44px;padding:0}
@@ -202,11 +202,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .cnt{text-align:center;color:var(--muted);font-size:15px;margin-bottom:6px}
 .acts2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 6px}
 .dates{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
-.badge{position:absolute;right:4%;top:4%;background:var(--ink);color:#fff;font:700 15px/1 "DM Sans","Noto Sans SC",sans-serif;padding:8px 11px;border-radius:999px;border:2px solid #fff}
+.badge{position:absolute;right:4%;top:4%;background:var(--fill);color:#fff;font:700 15px/1 "DM Sans","Noto Sans SC",sans-serif;padding:8px 11px;border-radius:999px;border:2px solid #fff}
 .danger{color:var(--red)}
 .cf{margin-top:14px;padding:14px;border-radius:16px;background:var(--note);display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
 .btn.red{background:var(--red);color:#fff}
-#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;z-index:50;background:var(--ink);color:#fff;padding:6px 6px 6px 18px;min-height:48px;border-radius:999px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:12px;transition:.25s;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 10px 24px rgba(31,53,199,.3);white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;z-index:50;background:var(--fill);color:#fff;padding:6px 6px 6px 18px;min-height:48px;border-radius:999px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:12px;transition:.25s;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 10px 24px rgba(217,119,87,.3);white-space:nowrap}
 #toast:not(:has(button)){padding-right:18px}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast span{overflow:hidden;text-overflow:ellipsis;min-width:0}
