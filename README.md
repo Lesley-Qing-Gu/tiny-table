@@ -1,6 +1,6 @@
 <p align="center"><img src="icon.svg" width="120" alt="影迷之家图标：一碗笑眯眯的米饭"></p>
 
-<h1 align="center">影迷之家</h1>
+<h1 align="center">影迷之家<br><sub>House of Cinephile</sub></h1>
 
 <p align="center">我的做菜日记</p>
 
