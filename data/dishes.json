@@ -232,6 +232,17 @@
     "2026-12-01"
    ],
    "created": 1798500775693
+  },
+  {
+   "id": "my7wzh55uikt1v",
+   "name": "回锅肉",
+   "cat": "肉类",
+   "img": "data/img/my7wzh4dd8zxa7.png",
+   "fav": false,
+   "dates": [
+    "2026-12-29"
+   ],
+   "created": 1798500875657
   }
  ],
  "applied": [
@@ -239,7 +250,8 @@
   "my7wktofd0eflm",
   "my7wloqc1eac3q",
   "my7ww948kdjtey",
-  "my7wxc0dn96qo2"
+  "my7wxc0dn96qo2",
+  "my7wzh55knzojk"
  ],
  "cats": []
 }
