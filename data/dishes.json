@@ -287,6 +287,17 @@
     "2026-12-29"
    ],
    "created": 1798501101941
+  },
+  {
+   "id": "my7xndp7j7dm73",
+   "name": "杨枝甘露",
+   "cat": "甜点",
+   "img": "data/img/my7xndnyh2hisj-r.jpg",
+   "fav": false,
+   "dates": [
+    "2026-12-29"
+   ],
+   "created": 1798501990939
   }
  ],
  "applied": [
@@ -302,7 +313,8 @@
   "my7x4bqtmu8zuy",
   "my7x4dxcnro1fl",
   "my7x4eunpu3nrc",
-  "my7xgw9vor5hrs"
+  "my7xgw9vor5hrs",
+  "my7xndp7332z2l"
  ],
  "cats": []
 }
