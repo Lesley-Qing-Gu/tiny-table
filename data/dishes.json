@@ -300,6 +300,17 @@
     "2026-12-29"
    ],
    "created": 1798501990939
+  },
+  {
+   "id": "my8u9ku2pjdtaw",
+   "name": "剁椒醋炒蛋",
+   "cat": "肉类",
+   "img": "data/img/my8u9ksjfowwhv-r.jpg",
+   "fav": false,
+   "dates": [
+    "2026-12-29"
+   ],
+   "created": 1798556774330
   }
  ],
  "applied": [
@@ -345,7 +356,8 @@
   "my8s4rzbkizgsc",
   "my8s4silbhtedg",
   "my8s4zcjoajhgb",
-  "my8s53j6u8l080"
+  "my8s53j6u8l080",
+  "my8u9ku2i7es56"
  ],
  "cats": []
 }
