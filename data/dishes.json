@@ -117,7 +117,7 @@
    "name": "雪菜炒鸡",
    "cat": "肉类",
    "img": "data/img/mxtmm1i884wxux.webp",
-   "fav": false,
+   "fav": true,
    "dates": [
     "2026-12-12"
    ],
@@ -320,7 +320,8 @@
   "my7xxv6rai8l9s",
   "my7xy0ctezk991",
   "my7xy3f5wzsxl2",
-  "my7xycjusczfeq"
+  "my7xycjusczfeq",
+  "my7xyjopoonxh4"
  ],
  "cats": []
 }
