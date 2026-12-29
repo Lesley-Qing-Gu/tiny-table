@@ -216,7 +216,7 @@
    "name": "饺子",
    "cat": "主食",
    "img": "data/img/my7ww93clnfk7h.webp",
-   "fav": false,
+   "fav": true,
    "dates": [
     "2026-12-29"
    ],
@@ -323,7 +323,8 @@
   "my7xycjusczfeq",
   "my7xyjopoonxh4",
   "my7xyt86h7g9rg",
-  "my7xywkedkbmux"
+  "my7xywkedkbmux",
+  "my7y0d1jfe2lnt"
  ],
  "cats": []
 }
