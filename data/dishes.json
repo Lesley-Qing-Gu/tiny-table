@@ -139,7 +139,7 @@
    "name": "青椒酿肉",
    "cat": "肉类",
    "img": "data/img/mxtmnzwh3udtjc.webp",
-   "fav": false,
+   "fav": true,
    "dates": [
     "2026-12-11"
    ],
@@ -322,7 +322,8 @@
   "my7xy3f5wzsxl2",
   "my7xycjusczfeq",
   "my7xyjopoonxh4",
-  "my7xyt86h7g9rg"
+  "my7xyt86h7g9rg",
+  "my7xywkedkbmux"
  ],
  "cats": []
 }
