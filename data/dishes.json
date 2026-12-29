@@ -205,7 +205,7 @@
    "name": "生煎烧麦",
    "cat": "主食",
    "img": "data/img/my7wlopzsmddxh.webp",
-   "fav": false,
+   "fav": true,
    "dates": [
     "2026-12-26"
    ],
@@ -318,7 +318,8 @@
   "my7xobz6bidsdl",
   "my7xp3hgurlzqz",
   "my7xxv6rai8l9s",
-  "my7xy0ctezk991"
+  "my7xy0ctezk991",
+  "my7xy3f5wzsxl2"
  ],
  "cats": []
 }
