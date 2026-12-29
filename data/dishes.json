@@ -95,7 +95,7 @@
    "name": "玉米烙",
    "cat": "甜点",
    "img": "data/img/mxtmgws47k2cak.webp",
-   "fav": false,
+   "fav": true,
    "dates": [
     "2026-12-14"
    ],
@@ -319,7 +319,8 @@
   "my7xp3hgurlzqz",
   "my7xxv6rai8l9s",
   "my7xy0ctezk991",
-  "my7xy3f5wzsxl2"
+  "my7xy3f5wzsxl2",
+  "my7xycjusczfeq"
  ],
  "cats": []
 }
