@@ -172,7 +172,7 @@
    "name": "羊肉手抓饭",
    "cat": "主食",
    "img": "data/img/mxtmtabbkmt5en.webp",
-   "fav": false,
+   "fav": true,
    "dates": [
     "2026-12-07"
    ],
@@ -321,7 +321,8 @@
   "my7xy0ctezk991",
   "my7xy3f5wzsxl2",
   "my7xycjusczfeq",
-  "my7xyjopoonxh4"
+  "my7xyjopoonxh4",
+  "my7xyt86h7g9rg"
  ],
  "cats": []
 }
