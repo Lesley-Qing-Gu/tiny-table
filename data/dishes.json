@@ -282,7 +282,7 @@
    "name": "油浸虾仁",
    "cat": "肉类",
    "img": "data/img/my7x4bpm2sud04.webp",
-   "fav": false,
+   "fav": true,
    "dates": [
     "2026-12-29"
    ],
@@ -316,7 +316,8 @@
   "my7xgw9vor5hrs",
   "my7xndp7332z2l",
   "my7xobz6bidsdl",
-  "my7xp3hgurlzqz"
+  "my7xp3hgurlzqz",
+  "my7xxv6rai8l9s"
  ],
  "cats": []
 }
