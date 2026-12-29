@@ -194,7 +194,7 @@
    "name": "韩式烤牛肉",
    "cat": "肉类",
    "img": "data/img/my7wkto0veih90.webp",
-   "fav": false,
+   "fav": true,
    "dates": [
     "2026-12-27"
    ],
@@ -317,7 +317,8 @@
   "my7xndp7332z2l",
   "my7xobz6bidsdl",
   "my7xp3hgurlzqz",
-  "my7xxv6rai8l9s"
+  "my7xxv6rai8l9s",
+  "my7xy0ctezk991"
  ],
  "cats": []
 }
