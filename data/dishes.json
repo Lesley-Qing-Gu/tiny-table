@@ -4,7 +4,7 @@
    "id": "mxtlr4jbkamb2c",
    "name": "牛肉面",
    "cat": "主食",
-   "img": "data/img/mxtlr4jbkamb2c.webp",
+   "img": "data/img/mxtlr4jbkamb2c-r.webp",
    "fav": false,
    "dates": [
     "2026-12-19"
@@ -15,7 +15,7 @@
    "id": "mxtm0ghdj405p8",
    "name": "牛肉乌冬",
    "cat": "主食",
-   "img": "data/img/mxtm0ghdj405p8.webp",
+   "img": "data/img/mxtm0ghdj405p8-r.webp",
    "fav": false,
    "dates": [
     "2026-12-09",
@@ -27,7 +27,7 @@
    "id": "mxtm3j7aw5rhvg",
    "name": "扁豆炖排骨",
    "cat": "肉类",
-   "img": "data/img/mxtm3j7aw5rhvg.webp",
+   "img": "data/img/mxtm3j7aw5rhvg-r.webp",
    "fav": false,
    "dates": [
     "2026-12-18"
@@ -38,7 +38,7 @@
    "id": "mxtm50crhe7q0p",
    "name": "虾仁炒饭",
    "cat": "主食",
-   "img": "data/img/mxtm50crhe7q0p.webp",
+   "img": "data/img/mxtm50crhe7q0p-r.webp",
    "fav": false,
    "dates": [
     "2026-12-17"
@@ -49,7 +49,7 @@
    "id": "mxtmbo5m1i647s",
    "name": "泰式咖喱鸡",
    "cat": "肉类",
-   "img": "data/img/mxtmbo5m1i647s.webp",
+   "img": "data/img/mxtmbo5m1i647s-r.webp",
    "fav": false,
    "dates": [
     "2026-12-16"
@@ -60,7 +60,7 @@
    "id": "mxtmeh26ab59z9",
    "name": "蒜蓉青菜",
    "cat": "蔬菜",
-   "img": "data/img/mxtmeh26ab59z9.webp",
+   "img": "data/img/mxtmeh26ab59z9-r.webp",
    "fav": false,
    "dates": [
     "2026-12-10",
@@ -72,7 +72,7 @@
    "id": "mxtmfe4fkmb1if",
    "name": "辣椒炒牛肉",
    "cat": "肉类",
-   "img": "data/img/mxtmfe4fkmb1if.webp",
+   "img": "data/img/mxtmfe4fkmb1if-r.webp",
    "fav": false,
    "dates": [
     "2026-12-15"
@@ -83,7 +83,7 @@
    "id": "mxtmfznr3rwt3w",
    "name": "巴斯克",
    "cat": "甜点",
-   "img": "data/img/mxtmfznr3rwt3w.webp",
+   "img": "data/img/mxtmfznr3rwt3w-r.webp",
    "fav": false,
    "dates": [
     "2026-12-15"
@@ -94,7 +94,7 @@
    "id": "mxtmgws47k2cak",
    "name": "玉米烙",
    "cat": "甜点",
-   "img": "data/img/mxtmgws47k2cak.webp",
+   "img": "data/img/mxtmgws47k2cak-r.webp",
    "fav": true,
    "dates": [
     "2026-12-14"
@@ -105,7 +105,7 @@
    "id": "mxtmkqpwuvwdt3",
    "name": "香辣烤鲈鱼",
    "cat": "肉类",
-   "img": "data/img/mxtmkqpwuvwdt3.webp",
+   "img": "data/img/mxtmkqpwuvwdt3-r.webp",
    "fav": false,
    "dates": [
     "2026-12-13"
@@ -116,7 +116,7 @@
    "id": "mxtmm1i884wxux",
    "name": "雪菜炒鸡",
    "cat": "肉类",
-   "img": "data/img/mxtmm1i884wxux.webp",
+   "img": "data/img/mxtmm1i884wxux-r.webp",
    "fav": true,
    "dates": [
     "2026-12-12"
@@ -127,7 +127,7 @@
    "id": "mxtmmongtdql5d",
    "name": "葱油拌面",
    "cat": "主食",
-   "img": "data/img/mxtmmongtdql5d.webp",
+   "img": "data/img/mxtmmongtdql5d-r.webp",
    "fav": false,
    "dates": [
     "2026-12-12"
@@ -138,7 +138,7 @@
    "id": "mxtmnzwh3udtjc",
    "name": "青椒酿肉",
    "cat": "肉类",
-   "img": "data/img/mxtmnzwh3udtjc.webp",
+   "img": "data/img/mxtmnzwh3udtjc-r.webp",
    "fav": true,
    "dates": [
     "2026-12-11"
@@ -149,7 +149,7 @@
    "id": "mxtmpkh7fowg9c",
    "name": "辣椒炒鸡",
    "cat": "肉类",
-   "img": "data/img/mxtmpkh7fowg9c.webp",
+   "img": "data/img/mxtmpkh7fowg9c-r.webp",
    "fav": false,
    "dates": [
     "2026-12-11"
@@ -160,7 +160,7 @@
    "id": "mxtmrmkemcbu4x",
    "name": "红烧肉",
    "cat": "肉类",
-   "img": "data/img/mxtmrmkemcbu4x.webp",
+   "img": "data/img/mxtmrmkemcbu4x-r.webp",
    "fav": false,
    "dates": [
     "2026-12-08"
@@ -171,7 +171,7 @@
    "id": "mxtmtabbkmt5en",
    "name": "羊肉手抓饭",
    "cat": "主食",
-   "img": "data/img/mxtmtabbkmt5en.webp",
+   "img": "data/img/mxtmtabbkmt5en-r.webp",
    "fav": true,
    "dates": [
     "2026-12-07"
@@ -182,7 +182,7 @@
    "id": "my7wjd2hic3y0s",
    "name": "辣酱豆腐汤",
    "cat": "汤",
-   "img": "data/img/my7wjd1ncbwqhk.webp",
+   "img": "data/img/my7wjd1ncbwqhk-r.webp",
    "fav": false,
    "dates": [
     "2026-12-28"
@@ -193,7 +193,7 @@
    "id": "my7wktofvuiusj",
    "name": "韩式烤牛肉",
    "cat": "肉类",
-   "img": "data/img/my7wkto0veih90.webp",
+   "img": "data/img/my7wkto0veih90-r.webp",
    "fav": true,
    "dates": [
     "2026-12-27"
@@ -204,7 +204,7 @@
    "id": "my7wloqc8qtfo7",
    "name": "生煎烧麦",
    "cat": "主食",
-   "img": "data/img/my7wlopzsmddxh.webp",
+   "img": "data/img/my7wlopzsmddxh-r.webp",
    "fav": true,
    "dates": [
     "2026-12-26"
@@ -215,7 +215,7 @@
    "id": "my7ww948bxem10",
    "name": "饺子",
    "cat": "主食",
-   "img": "data/img/my7ww93clnfk7h.webp",
+   "img": "data/img/my7ww93clnfk7h-r.webp",
    "fav": true,
    "dates": [
     "2026-12-25"
@@ -226,7 +226,7 @@
    "id": "my7wxc0dgxbtd0",
    "name": "鸡胸土豆派",
    "cat": "肉类",
-   "img": "data/img/my7wxbznmbvnk1.webp",
+   "img": "data/img/my7wxbznmbvnk1-r.webp",
    "fav": false,
    "dates": [
     "2026-12-29"
@@ -248,7 +248,7 @@
    "id": "my7x0bpm73vwls",
    "name": "辣椒炒肉拌面",
    "cat": "主食",
-   "img": "data/img/my7x0bp156m770.webp",
+   "img": "data/img/my7x0bp156m770-r.webp",
    "fav": false,
    "dates": [
     "2026-12-29"
@@ -270,7 +270,7 @@
    "id": "my7x2xuye16nix",
    "name": "炒乌冬",
    "cat": "主食",
-   "img": "data/img/my7x2xu5u5jkvl.webp",
+   "img": "data/img/my7x2xu5u5jkvl-r.webp",
    "fav": false,
    "dates": [
     "2026-12-22",
@@ -282,7 +282,7 @@
    "id": "my7x4bqtgo1he2",
    "name": "油浸虾仁",
    "cat": "肉类",
-   "img": "data/img/my7x4bpm2sud04.webp",
+   "img": "data/img/my7x4bpm2sud04-r.webp",
    "fav": true,
    "dates": [
     "2026-12-24"
